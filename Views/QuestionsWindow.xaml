@@ -1,0 +1,131 @@
+﻿<Window
+    x:Class="PDDTrainer.Views.QuestionsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Вопросы"
+    Icon="/PDDTrainer;component/Assets/VVIMO.ico"
+    Width="950"
+    Height="850"
+    WindowStartupLocation="CenterOwner">
+<!--
+    <Window.Background>
+        <ImageBrush ImageSource="/PDDTrainer;component/Assets/background.png" Stretch="UniformToFill" Opacity="0.5"/>
+    </Window.Background> -->
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />   <!-- header + timer -->
+            <RowDefinition Height="Auto" />   <!-- progress -->
+            <RowDefinition Height="Auto" />   <!-- question text -->
+            <RowDefinition Height="Auto" />   <!-- image (full width) -->
+            <RowDefinition Height="*" />      <!-- answers (full width) -->
+            <RowDefinition Height="Auto" />   <!-- buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Header with timer -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,6">
+            <TextBlock
+                Name="LblHeader"
+                FontSize="18"
+                FontWeight="Bold"
+                VerticalAlignment="Center"
+                DockPanel.Dock="Left" />
+            <TextBlock
+                Name="TxtTimer"
+                FontSize="16"
+                FontWeight="SemiBold"
+                Foreground="DarkRed"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Right"
+                DockPanel.Dock="Right"
+                Visibility="Collapsed" />
+        </DockPanel>
+
+        <!-- Progress -->
+        <Border Grid.Row="1" Padding="2" BorderBrush="#EEE" BorderThickness="0,0,0,1" Margin="0,0,0,6">
+            <UniformGrid Name="ProgressPanel" Rows="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="28" />
+        </Border>
+
+        <!-- Question text -->
+        <ScrollViewer
+            Grid.Row="2"
+            Height="120"
+            VerticalScrollBarVisibility="Auto">
+            <TextBlock
+                Name="TxtQuestion"
+                FontSize="14"
+                FontFamily="/Resources/Roboto/Roboto-Regular.ttf#Roboto"
+                TextWrapping="Wrap" />
+        </ScrollViewer>
+
+        <!-- Image: full width at the top of content -->
+        <Border
+            Grid.Row="3"
+            Padding="5"
+            BorderBrush="#DDD"
+            BorderThickness="1"
+            Margin="0,10,0,6"
+            CornerRadius="10"
+            >
+            <Image
+                Name="ImgQuestion"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                Stretch="Uniform"
+                MaxHeight="300" />
+        </Border>
+
+        <!-- Answers: full width below the image -->
+        <Border
+            Grid.Row="4"
+            Padding="8"
+            BorderBrush="#DDD"
+            BorderThickness="1"
+            Margin="0,0,0,10"
+            CornerRadius="10"
+            >
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,6"
+                    FontWeight="Bold"
+                    Text="Ответы:" />
+                <StackPanel Name="AnswersPanel" />
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel
+            Grid.Row="5"
+            Margin="0,6,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Name="BtnPrev"
+                Width="125"
+                Margin="6"
+                Click="BtnPrev_Click">
+                Предыдущий
+            </Button>
+            <Button
+                Name="BtnShowAnswer"
+                Width="140"
+                Margin="6"
+                Click="BtnShowAnswer_Click">
+                Показать ответ
+            </Button>
+            <Button
+                Name="BtnNext"
+                Width="115"
+                Margin="6"
+                Click="BtnNext_Click">
+                Следующий
+            </Button>
+            <Button
+                Name="BtnClose"
+                Width="90"
+                Margin="6"
+                Click="BtnClose_Click">
+                Закрыть
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
